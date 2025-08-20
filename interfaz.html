@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Generador de Contraseñas Seguras</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(135deg, #1d2b64, #f8cdda);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 350px;
+    }
+
+    h2 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 14px;
+      color: #333;
+    }
+
+    input[type="number"], input[type="checkbox"] {
+      margin: 10px 0;
+      padding: 8px;
+    }
+
+    button {
+      background: #1d2b64;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #34495e;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #1d2b64;
+      word-wrap: break-word;
+      background: #f0f0f0;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .copy-btn {
+      margin-top: 10px;
+      background: #27ae60;
+    }
+
+    .copy-btn:hover {
+      background: #219150;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔐 Generador de Contraseñas</h2>
+
+    <label>Longitud:</label><br>
+    <input type="number" id="longitud" value="12" min="4" max="50"><br>
+
+    <input type="checkbox" id="numeros" checked>
+    <label for="numeros">Incluir Números</label><br>
+
+    <input type="checkbox" id="simbolos" checked>
+    <label for="simbolos">Incluir Símbolos</label><br>
+
+    <button onclick="generar()">Generar Contraseña</button>
+
+    <div id="resultado"></div>
+    <button class="copy-btn" onclick="copiar()">📋 Copiar</button>
+  </div>
+
+  <script>
+    function generar() {
+      let longitud = document.getElementById("longitud").value;
+      let incluirNumeros = document.getElementById("numeros").checked;
+      let incluirSimbolos = document.getElementById("simbolos").checked;
+
+      let letras = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      let numeros = "0123456789";
+      let simbolos = "!@#$%^&*()_+[]{}|;:,.<>?";
+
+      let caracteres = letras;
+      if (incluirNumeros) caracteres += numeros;
+      if (incluirSimbolos) caracteres += simbolos;
+
+      let contraseña = "";
+      for (let i = 0; i < longitud; i++) {
+        contraseña += caracteres.charAt(Math.floor(Math.random() * caracteres.length));
+      }
+
+      document.getElementById("resultado").innerText = contraseña;
+    }
+
+    function copiar() {
+      let resultado = document.getElementById("resultado").innerText;
+      if (resultado) {
+        navigator.clipboard.writeText(resultado);
+        alert("✅ Contraseña copiada al portapapeles");
+      } else {
+        alert("⚠️ Primero genera una contraseña");
+      }
+    }
+  </script>
+</body>
+</html>
